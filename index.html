@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ShadowProxy is a clean, simple starting point for finding and opening websites.">
+  <meta name="description" content="ShadowProxy is a clean, simple starting point for searching and opening websites.">
   <meta name="theme-color" content="#050a14">
   <title>ShadowProxy — Browse Beyond</title>
   <style>
@@ -19,12 +19,15 @@
     h1 { font-size:clamp(2.5rem,8vw,5rem);line-height:1.02;margin:18px 0 14px;letter-spacing:-.055em; }
     h1 span { color:var(--blue);text-shadow:0 0 32px #00bfff55; }
     .intro { color:var(--muted);font-size:1.08rem;line-height:1.65;max-width:560px;margin:0 auto 34px; }
+    .section-label { text-align:left;color:#b9d2eb;font-size:.85rem;font-weight:700;margin:0 0 9px 5px; }
     form { display:flex;gap:10px;padding:9px;background:#0c1929;border:1px solid #1c4261;border-radius:17px;box-shadow:0 16px 55px #0008; }
     input { min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:12px 10px;font:inherit; }
     input::placeholder { color:#7891ad; }
-    button { border:0;border-radius:11px;padding:0 23px;background:var(--blue);color:#00111c;font:700 1rem inherit;cursor:pointer; }
+    button { border:0;border-radius:11px;padding:0 23px;background:var(--blue);color:#00111c;font:inherit;font-weight:700;cursor:pointer; }
     button:hover { filter:brightness(1.12); }
     .hint { color:#7891ad;font-size:.83rem;margin:13px 0 0; }
+    .search-area { margin:0 0 28px; }
+    .open-area { margin-top:26px; }
     .cards { display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:48px;text-align:left; }
     .card { background:#0b1727cc;border:1px solid #17334e;border-radius:15px;padding:17px; }
     .card b { display:block;margin-bottom:7px; }
@@ -39,20 +42,41 @@
   <main>
     <div class="eyebrow"><span class="dot"></span>Your web starting point</div>
     <h1>Browse <span>Beyond.</span></h1>
-    <p class="intro">A simple, focused place to open the websites you want to visit. Enter a web address below to open it directly in a new tab.</p>
-    <form id="open-form">
-      <input id="address" type="text" inputmode="url" autocomplete="url" placeholder="Enter a website address…" aria-label="Website address" required>
-      <button type="submit">Open site ↗</button>
-    </form>
-    <p class="hint">Opens the destination directly; ShadowProxy does not relay or hide your connection.</p>
+    <p class="intro">Search the web or enter a website address to open it directly.</p>
+
+    <section class="search-area" aria-label="Web search">
+      <p class="section-label">Search the web</p>
+      <form id="search-form">
+        <input id="search-query" type="search" placeholder="What are you looking for?" aria-label="Search the web" required>
+        <button type="submit">Search ↗</button>
+      </form>
+      <p class="hint">Search results are provided by Google and open in a new tab.</p>
+    </section>
+
+    <section class="open-area" aria-label="Open a website">
+      <p class="section-label">Or open a website directly</p>
+      <form id="open-form">
+        <input id="address" type="text" inputmode="url" autocomplete="url" placeholder="Enter a website address…" aria-label="Website address" required>
+        <button type="submit">Open site ↗</button>
+      </form>
+      <p class="hint">Websites open directly; ShadowProxy does not relay or hide your connection.</p>
+    </section>
+
     <section class="cards" aria-label="About ShadowProxy">
-      <article class="card"><b>Simple</b><p>A clean starting point with a quick website address field.</p></article>
-      <article class="card"><b>Transparent</b><p>Websites open directly, so their own security and access rules remain in place.</p></article>
+      <article class="card"><b>Search</b><p>Look up websites, answers, and information using web search.</p></article>
+      <article class="card"><b>Transparent</b><p>Destinations open directly, so their own security and access rules remain in place.</p></article>
       <article class="card"><b>Responsive</b><p>A neon-blue interface designed for phones, tablets, and computers.</p></article>
     </section>
   </main>
   <footer>SHADOWPROXY · BROWSE BEYOND</footer>
   <script>
+    document.getElementById('search-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const query = document.getElementById('search-query').value.trim();
+      if (!query) return;
+      window.open('https://www.google.com/search?q=' + encodeURIComponent(query), '_blank', 'noopener,noreferrer');
+    });
+
     document.getElementById('open-form').addEventListener('submit', function (event) {
       event.preventDefault();
       const field = document.getElementById('address');
